@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: |cff00aeffForeverSense|r |cfff5a623[WoW Forever - IllusoryBias]|r
+## Notes: Automatic dual Mining & Herbalism tracking swapper (Find Minerals 2580 <-> Find Herbs 2383) with Smart Auto-Cycle (9 safety pause gates), zero-taint 1-Click Pill & native Keybind swap. Activates automatically ONLY on dual Mining + Herbalism characters (0.00 ms dormant otherwise). Exclusively for WoW: Forever (1.60.1 / Interface 16001). By IllusoryBias.
+## Author: IllusoryBias
+## Version: 1.0.0
+## Group: WOWEngine
+## Category: Professions
+## IconTexture: Interface\AddOns\ForeverSense\Media\ForeverSense-Icon
+## SavedVariables: ForeverSenseDB
+## SavedVariablesPerCharacter: ForeverSenseCharDB
+## OptionalDeps: WOWEngine
+## AddonCompartmentFunc: ForeverSense_OnAddonCompartmentClick
+## X-Curse-Project-ID: PENDING_CF_ID
+
+IllusoryBiasHub.lua
+ForeverSenseCore.lua
+ForeverSenseUI.lua
