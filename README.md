@@ -1,8 +1,11 @@
 # ForeverSense — Universal Multi-Tracker Swapper (WoW: Forever 1.60.1)
 
-[![WoW: Forever](https://img.shields.io/badge/WoW%3A%20Forever-1.60.1%20(16001)-00aeff)](https://github.com/illusorybias/ForeverSense) [![Blizzard TOS](https://img.shields.io/badge/Blizzard%20TOS-100%25%20Compliant-10B981)](LICENSE) [![License: MIT](https://img.shields.io/badge/License-MIT-f5a623)](LICENSE)
+[![WoW: Forever](https://img.shields.io/badge/WoW%3A%20Forever-1.60.1%20(16001)-00aeff)](https://github.com/illusorybias/ForeverSense) [![CurseForge](https://img.shields.io/badge/CurseForge-1881811-F16436)](https://www.curseforge.com/wow/addons/foreversense) [![Blizzard TOS](https://img.shields.io/badge/Blizzard%20TOS-100%25%20Compliant-10B981)](LICENSE) [![License: MIT](https://img.shields.io/badge/License-MIT-f5a623)](LICENSE)
 
 **ForeverSense** is a 100% free, MIT-licensed, Blizzard TOS-compliant universal exclusive spell-tracker swapper built exclusively for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** by **IllusoryBias**.
+
+- **CurseForge:** [ForeverSense (`CF 1881811`)](https://www.curseforge.com/wow/addons/foreversense)
+- **GitHub:** [illusorybias/ForeverSense](https://github.com/illusorybias/ForeverSense)
 
 ## Key Features
 

@@ -2,6 +2,7 @@
 
 - **Addon:** **ForeverSense** (`/fs`) — Standalone Module #6 of the **IllusoryBias** WoW: Forever Suite *(bundled in `WOWEngine v1.65.0+`)*
 - **Target Game:** **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** *(exclusively)*
+- **CurseForge Project:** [`https://www.curseforge.com/wow/addons/foreversense`](https://www.curseforge.com/wow/addons/foreversense) (**Project ID: `1881811`**)
 - **GitHub Repository:** `https://github.com/illusorybias/ForeverSense`
 - **License & Compliance:** **100% Free Forever (MIT)** • **Blizzard TOS-Compliant** • Zero paywalls/ads/donation popups • Zero custom in-game scripts • Zero runtime HTTP
 
@@ -110,7 +111,7 @@ Run any module standalone or combine them seamlessly inside **WOWEngine**:
 - **[ForeverWaves](https://www.curseforge.com/wow/addons/foreverwaves)** (`CF 1870035`) — Multi-Alt Wave Planner & Gantt Chart
 - **[ForeverPort](https://www.curseforge.com/wow/addons/foreverport)** (`CF 1874018`) — Scroll of Liminal Passage Arcane Inn Network & Mage Portal Sellers
 - **[ForeverBarker](https://www.curseforge.com/wow/addons/foreverbarker)** (`CF 1874152`) — Bank Barker, Enchanter, Lockpicking & Master Crafter Cooldown Marketplace
-- **ForeverSense** *(this addon!)* — Universal Multi-Tracker Cycler & 1-Click Icon Strip (Mining, Herbs, Hunter, Dwarf Treasure, Paladin/Undead, Warlock & Druid)
+- **[ForeverSense](https://www.curseforge.com/wow/addons/foreversense)** (`CF 1881811`, *this addon!*) — Universal Multi-Tracker Cycler & 1-Click Icon Strip (Mining, Herbs, Hunter, Dwarf Treasure, Paladin/Undead, Warlock & Druid)
 - **[ForeverCrest](https://www.curseforge.com/wow/addons/forevercrest)** — Hidden Crest of Lordaeron Detector for Ruins of Lordaeron
 ```
 

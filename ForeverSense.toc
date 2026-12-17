@@ -10,7 +10,7 @@
 ## SavedVariablesPerCharacter: ForeverSenseCharDB
 ## OptionalDeps: WOWEngine
 ## AddonCompartmentFunc: ForeverSense_OnAddonCompartmentClick
-## X-Curse-Project-ID: PENDING_CF_ID
+## X-Curse-Project-ID: 1881811
 
 IllusoryBiasHub.lua
 ForeverSenseCore.lua
