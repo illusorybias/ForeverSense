@@ -51,12 +51,14 @@ changelog_txt = (FS_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
 readme_txt = (FS_ROOT / "README.md").read_text(encoding="utf-8")
 pkgmeta_txt = (FS_ROOT / ".pkgmeta").read_text(encoding="utf-8")
 
-check(bool(re.search(r"^## Version:\s*1\.1\.0\.01\s*$", toc_txt, re.M)), "ForeverSense.toc must have ## Version: 1.1.0.01")
-check('FS.VERSION = "1.1.0.01"' in core_txt, 'ForeverSenseCore.lua must set FS.VERSION = "1.1.0.01"')
-check("## 1.1.0.01 " in changelog_txt, "CHANGELOG.md must document 1.1.0.01")
-check("v1.1.0.01" in readme_txt, "README.md must reference v1.1.0.01")
+toc_ver_m = re.search(r"^## Version:\s*(\S+)\s*$", toc_txt, re.M)
+check(toc_ver_m is not None, "ForeverSense.toc must have ## Version")
+cur_ver = toc_ver_m.group(1)
+check(f'FS.VERSION = "{cur_ver}"' in core_txt, f'ForeverSenseCore.lua must set FS.VERSION = "{cur_ver}"')
+check(f"## {cur_ver} " in changelog_txt and "## 1.1.0.01 " in changelog_txt, f"CHANGELOG.md must document {cur_ver} and 1.1.0.01")
+check(f"v{cur_ver}" in readme_txt, f"README.md must reference v{cur_ver}")
 check("  - tests" in pkgmeta_txt and "  - tests/*" in pkgmeta_txt, ".pkgmeta must ignore tests and tests/*")
-print("[PASS 0] lua_validator.py 0 errors, version 1.1.0.01 synced, .pkgmeta ignores tests/")
+print(f"[PASS 0] lua_validator.py 0 errors, version {cur_ver} synced, .pkgmeta ignores tests/")
 
 
 # ============================================================================

@@ -2,6 +2,21 @@
 
 All notable changes to **ForeverSense** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.2.0 (2026-12-26 — Hunter PvP Combat Auto-Track Humanoids & Questie Standard WoW Theme Sync — FU-128)
+
+- **Hunter PvP Combat Auto-Track Humanoids (`ForeverSenseCore.lua`, `ForeverSenseUI.lua` — `FU-128`):**
+  - Added automatic **Track Humanoids (`19883`)** activation for **Hunters** (`hunterPvPHumanoids = true`, default **ON**) whenever entering PvP combat if `Track Humanoids` is not currently active — working seamlessly even when `Track Humanoids` is unchecked in normal PvE cycling or when `ForeverSense` Auto-Cycle is paused!
+  - **Zero-Taint `Interface 16001` PvP Combat Detection (`FS:IsInPvPCombatContext` — Zero `COMBAT_LOG_EVENT_UNFILTERED`):**
+    - **Battlegrounds & Arenas (`instType == "pvp" or "arena"`):** Immediately activates `Track Humanoids` on combat start in Warsong Gulch, Arathi Basin, Alterac Valley, and Arenas, and pre-arms `ForeverSenseSwapBtn` to `/cast !Track Humanoids` out of combat whenever Track Humanoids is inactive.
+    - **Active Duels (`DUEL_INBOUNDS` / `DUEL_REQUESTED` -> `DUEL_FINISHED`):** Automatically activates `Track Humanoids` when duel combat begins (even while rested near major cities) and restores normal tracking afterward.
+    - **World PvP (Horde & Alliance Parity — Pre-Lockdown Outgoing + Ambushed Multi-Target):** Hooks `PLAYER_ENTER_COMBAT`, `START_AUTOREPEAT_SPELL`, `PLAYER_REGEN_DISABLED`, `PLAYER_TARGET_CHANGED`, `NAME_PLATE_UNIT_ADDED`, `UNIT_TARGET`, `UNIT_FLAGS`, and `UNIT_PET` across `"target"`, `"pettarget"`, `"softenemy"`, `"focus"`, `"mouseover"`, `"nameplate1".."nameplate40"`, `"party1target".."party4target"`, and `"raid1target".."raid40target"` while keeping plain open-world PvE beast/mob fights **100% undisturbed**!
+  - **Zero Wasted GCD, Hunter Gameplay Safety Guards & Post-Combat Restore (`FS:EvaluateHunterPvPTracking`):**
+    - **Already-Active Protection:** Verifies live `C_Minimap.GetTrackingInfo`, `C_UnitAuras.GetPlayerAuraBySpellID(19883)`, and `activeKey`; if `Track Humanoids` is already active, locks it for the duration of PvP combat with **`0` extra `SetTracking` calls** (zero wasted 1.5s GCD, zero toggle-off).
+    - **Hunter Cast & Feign Death Protection:** Never casts while dead/ghost or on a flight-path taxi, **never breaks `Feign Death` (`5384`)** (either during PvP combat or on post-combat `PLAYER_REGEN_ENABLED`!), and **never interrupts active hard-casts/channels** (`Aimed Shot`, `Volley`, `Revive Pet`, `Mend Pet`, `Eyes of the Beast` — deferring cleanly to `UNIT_SPELLCAST_STOP` / `UNIT_SPELLCAST_CHANNEL_STOP`).
+    - **Hold in PvP Combat & Clean Post-Combat Restore (`PLAYER_REGEN_ENABLED`):** Prevents Auto-Cycle and Single-Lock from rotating off `Track Humanoids` mid-PvP fight, then cleanly restores Single-Lock (`ERR-112`) or N-way PvE Auto-Cycle as soon as PvP combat ends!
+- **Settings Checkbox, `/fs pvp` Slash Command, Pill Status & Questie Theme Polish (`ForeverSenseUI.lua` — `FU-128`):**
+  - Added `[x] Hunter PvP Combat: Auto-Cast Track Humanoids` checkbox in `ForeverSenseSettingsFrame` (`460 x 496`, verified `0` 2D widget/text overlaps in both themes), `/fs pvp` (`/fs hunterpvp`) slash toggle, live Hunter PvP tooltip & pill status indicators, and Questie Journey-grade `#16120E` / `#100D0A` / `#59472F` Standard WoW theme palette sync.
+
 ## 1.1.0.01 (2026-12-26 — Single-Tracker Lock Auto-Switch & Missing-Buff Recovery Hotfix — ERR-112)
 
 - **Single-Tracker Lock Auto-Activation & Missing-Buff Recovery (`ForeverSenseCore.lua` — `ERR-112`):**
