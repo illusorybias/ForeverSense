@@ -2,6 +2,18 @@
 
 All notable changes to **ForeverSense** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.1.0.01 (2026-12-26 — Single-Tracker Lock Auto-Switch & Missing-Buff Recovery Hotfix — ERR-112)
+
+- **Single-Tracker Lock Auto-Activation & Missing-Buff Recovery (`ForeverSenseCore.lua` — `ERR-112`):**
+  - Fixed Single-Tracker Locked mode (`#enabled == 1`) sitting idle when the locked tracking spell is **not buffed / not present** (on login, `/reload`, death/resurrection, shapeshift, or buff cancel) or when locking down from `2+` trackers while a different tracker was active.
+  - Added `FS:EnsureSingleLockedTrackerActive()` + `FS:SyncManualOverrideState()`:
+    - Automatically activates the 1 locked tracking spell via `C_Minimap.SetTracking` whenever unbuffed (`activeKey == nil`) or entering Single-Lock mode — **without** blocking on `pauseInCity` or `pauseInInstance`, and returning to `0.00 ms` 0-ticker dormancy once active!
+    - Eliminated the false `"Yielding (...)"` Gate #9 trap when unchecking the currently active tracker on the Quick-Toggle Icon Strip or Settings window, while still politely respecting genuine post-lock external manual overrides from Blizzard's native minimap tracking dropdown (and automatically re-loading the locked spell if that temporary buff drops!).
+    - Added combat-safe / death-safe / cast-safe / flight-safe deferred activation (`_pendingSingleLock` with `0.50s` anti-spam retry throttle) firing automatically on `PLAYER_REGEN_ENABLED`, `PLAYER_ALIVE`, `PLAYER_UNGHOST`, `UNIT_SPELLCAST_STOP`, `LOOT_CLOSED`, `PLAYER_CONTROL_GAINED`, and `UPDATE_SHAPESHIFT_FORM` (including Druid Cat Form `Track Humanoids` `5225`).
+- **Pill Status Clarity & Live `WOWEngine` Dual-Theme Sync (`ForeverSenseUI.lua` — `ERR-112`):**
+  - Updated `ForeverSensePillFrame` and tooltip in Single-Lock mode to distinguish active lock (`Single Tracker Locked`) vs queued activation (`Click or Wait: <Tracker>`) while keeping `ForeverSenseSwapBtn` armed to `/cast <Locked Spell>`.
+  - Updated `FS:GetActiveTheme()` to sync live with both `WOWEngineDB.uiTheme` and `WOWEngineDB.theme` (plus `WOWEngine.Theme:RegisterListener`).
+
 ## 1.1.0 (2026-12-17 — Universal Multi-Tracker Auto-Discovery, N-Way Cycling & Quick Icon Toggle Strip — FU-110)
 
 - **Universal Per-Character Exclusive Spell-Tracker Auto-Discovery (`ForeverSenseCore.lua` — `FU-110`):**

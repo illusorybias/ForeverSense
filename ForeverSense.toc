@@ -2,7 +2,7 @@
 ## Title: |cff00aeffForeverSense|r |cfff5a623[WoW Forever - IllusoryBias]|r
 ## Notes: Universal automatic exclusive spell-tracker swapper (Mining, Herbalism, Hunter Track Beasts/Humanoids/Undead/etc., Undead Track Undead, Paladin Sense Undead, Warlock Sense Demons, Dwarf Find Treasure & Druid Cat Track Humanoids) with N-way custom round-robin cycling, compact quick-toggle icon strip below the pill, 9 safety pause gates & zero-taint 1-Click/Keybind swap. Activates automatically ONLY on characters with 2+ exclusive trackers (0.00 ms dormant otherwise). Exclusively for WoW: Forever (1.60.1 / Interface 16001). By IllusoryBias.
 ## Author: IllusoryBias
-## Version: 1.1.0
+## Version: 1.1.0.01
 ## Group: WOWEngine
 ## Category: Professions
 ## IconTexture: Interface\AddOns\ForeverSense\Media\ForeverSense-Icon
